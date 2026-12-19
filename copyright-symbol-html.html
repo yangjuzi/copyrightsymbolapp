@@ -371,6 +371,73 @@ MyCompany product.&lt;/p&gt;</code></pre>
                 <p class="mt-4 text-gray-700">HTML: <code class="bg-gray-200 px-1 rounded">&lt;span class="copyright" data-year="2024" data-owner="Your Company"&gt;&lt;/span&gt;</code></p>
             </div>
         </section>
+
+        <!-- Full Character Code Reference -->
+        <section class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-xl p-8 border border-white/20 mt-8">
+            <h2 class="text-2xl font-bold mb-6 bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">Complete Code Reference for All Copyright Symbols</h2>
+            <p class="text-gray-700 mb-6">Every related symbol, every notation system, in one table. Copy the character directly, or use the entity, decimal, hex, CSS or keyboard code depending on where you are working.</p>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="border-b-2 border-gray-300">
+                            <th class="text-left py-3 px-3 font-semibold">Symbol</th>
+                            <th class="text-left py-3 px-3 font-semibold">Unicode</th>
+                            <th class="text-left py-3 px-3 font-semibold">HTML Entity</th>
+                            <th class="text-left py-3 px-3 font-semibold">Decimal</th>
+                            <th class="text-left py-3 px-3 font-semibold">Hex</th>
+                            <th class="text-left py-3 px-3 font-semibold">CSS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b border-gray-200">
+                            <td class="py-3 px-3 text-xl">©</td>
+                            <td class="py-3 px-3">U+00A9</td>
+                            <td class="py-3 px-3"><code>&amp;copy;</code></td>
+                            <td class="py-3 px-3"><code>&amp;#169;</code></td>
+                            <td class="py-3 px-3"><code>&amp;#xA9;</code></td>
+                            <td class="py-3 px-3"><code>\00A9</code></td>
+                        </tr>
+                        <tr class="border-b border-gray-200">
+                            <td class="py-3 px-3 text-xl">®</td>
+                            <td class="py-3 px-3">U+00AE</td>
+                            <td class="py-3 px-3"><code>&amp;reg;</code></td>
+                            <td class="py-3 px-3"><code>&amp;#174;</code></td>
+                            <td class="py-3 px-3"><code>&amp;#xAE;</code></td>
+                            <td class="py-3 px-3"><code>\00AE</code></td>
+                        </tr>
+                        <tr class="border-b border-gray-200">
+                            <td class="py-3 px-3 text-xl">™</td>
+                            <td class="py-3 px-3">U+2122</td>
+                            <td class="py-3 px-3"><code>&amp;trade;</code></td>
+                            <td class="py-3 px-3"><code>&amp;#8482;</code></td>
+                            <td class="py-3 px-3"><code>&amp;#x2122;</code></td>
+                            <td class="py-3 px-3"><code>\2122</code></td>
+                        </tr>
+                        <tr class="border-b border-gray-200">
+                            <td class="py-3 px-3 text-xl">℗</td>
+                            <td class="py-3 px-3">U+2117</td>
+                            <td class="py-3 px-3"><code>&amp;#8471;</code></td>
+                            <td class="py-3 px-3"><code>&amp;#8471;</code></td>
+                            <td class="py-3 px-3"><code>&amp;#x2117;</code></td>
+                            <td class="py-3 px-3"><code>\2117</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="mt-8 bg-gradient-to-br from-indigo-50 to-purple-50 rounded-xl p-6 border border-indigo-100">
+                <h3 class="text-lg font-semibold mb-4 text-gray-900">Common Mistakes When Using the © Code</h3>
+                <ul class="space-y-3 text-gray-700">
+                    <li>• <strong>Missing the semicolon:</strong> writing <code>&amp;copy</code> without <code>;</code> renders the raw text "&amp;copy" in most browsers. Every HTML entity must end with a semicolon.</li>
+                    <li>• <strong>Confusing hex and decimal:</strong> <code>&amp;#xA9;</code> (hex) and <code>&amp;#169;</code> (decimal) produce the same symbol, but <code>&amp;#xA9;</code> requires the <code>x</code> prefix — <code>&amp;#A9;</code> is interpreted as decimal 169 anyway in browsers, yet strict XML parsers will reject it. Pick one system and stay consistent.</li>
+                    <li>• <strong>Double-escaping in CSS:</strong> inside a <code>content:</code> property use <code>"\00A9"</code> with exactly five hex digits or terminate with a space — <code>"\0000A9"</code> also works. Writing <code>"\A9"</code> can swallow the next character if it is a–f (hex digits), so always pad to six places or add a trailing space.</li>
+                    <li>• <strong>Encoding mismatch:</strong> if you paste the literal © character and it shows as "Â©" on the page, your file is saved as UTF-8 but served without the <code>&lt;meta charset="UTF-8"&gt;</code> tag — the symbol is fine, the header is not.</li>
+                </ul>
+            </div>
+            <div class="mt-8 bg-gradient-to-br from-indigo-50 to-purple-50 rounded-xl p-6 border border-indigo-100">
+                <h3 class="text-lg font-semibold mb-4 text-gray-900">Font Rendering Notes</h3>
+                <p class="text-gray-700">All four symbols are present in essentially every web-safe font (Arial, Helvetica, Times New Roman, Georgia, Courier New), so they render without web fonts on every platform. Small caveat: some monospace fonts draw © smaller than surrounding text, and a few decorative Google Fonts omit ℗ entirely, falling back to a system font. If pixel-perfect consistency matters, set the symbol in a common system font and style the surrounding text separately.</p>
+            </div>
+        </section>
     </main>
 
     <!-- Footer -->
@@ -442,6 +509,12 @@ MyCompany product.&lt;/p&gt;</code></pre>
 
         <!-- Footer Bottom -->
         <div class="border-t border-indigo-800 pt-8 text-center">
+            <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-4 text-sm">
+                <a href="about.html" class="text-gray-400 hover:text-indigo-300 transition-colors">About</a>
+                <a href="contact.html" class="text-gray-400 hover:text-indigo-300 transition-colors">Contact</a>
+                <a href="privacy.html" class="text-gray-400 hover:text-indigo-300 transition-colors">Privacy Policy</a>
+                <a href="terms.html" class="text-gray-400 hover:text-indigo-300 transition-colors">Terms of Service</a>
+            </div>
             <p class="text-gray-400 text-sm">© 2025 CopyrightSymbol.app. All rights reserved.</p>
             <p class="text-gray-500 text-xs mt-2">Made with 💜 for creators worldwide</p>
         </div>
