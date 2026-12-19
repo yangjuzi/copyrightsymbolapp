@@ -98,17 +98,18 @@
         <priority>0.8</priority>
     </url>
     
-    <!-- Copyright Symbol on Mac Keyboard -->
-    <url>
-        <loc>https://copyrightsymbol.app/copyright-symbol-on-mac-keyboard.html</loc>
-        <lastmod>2025-01-09</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
     
     <!-- Copyright Symbol Comparison -->
     <url>
         <loc>https://copyrightsymbol.app/Copyright-Symbol-Comparison.html</loc>
+        <lastmod>2025-01-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <!-- Copyright Symbol HTML Code -->
+    <url>
+        <loc>https://copyrightsymbol.app/copyright-symbol-html.html</loc>
         <lastmod>2025-01-09</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>

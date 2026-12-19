@@ -1,0 +1,10 @@
+{
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/copyright-symbol-on-mac-keyboard.html",
+      "destination": "/copyright-symbol-mac.html",
+      "statusCode": 301
+    }
+  ]
+}
