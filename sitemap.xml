@@ -114,6 +114,46 @@
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
+
+    <!-- Copyright Notice Templates -->
+    <url>
+        <loc>https://copyrightsymbol.app/copyright-notice-template.html</loc>
+        <lastmod>2025-01-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+
+    <!-- Copyright Symbol Alt Code -->
+    <url>
+        <loc>https://copyrightsymbol.app/copyright-symbol-alt-code.html</loc>
+        <lastmod>2025-01-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+
+    <!-- How to Copyright Your Work -->
+    <url>
+        <loc>https://copyrightsymbol.app/how-to-copyright-your-work.html</loc>
+        <lastmod>2025-01-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+
+    <!-- DMCA Takedown Guide -->
+    <url>
+        <loc>https://copyrightsymbol.app/dmca-takedown-guide.html</loc>
+        <lastmod>2025-01-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+
+    <!-- Copyright Symbol FAQ -->
+    <url>
+        <loc>https://copyrightsymbol.app/copyright-symbol-faq.html</loc>
+        <lastmod>2025-01-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
     
     <!-- Legal Pages -->
     <!-- About Us -->
