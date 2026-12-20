@@ -441,6 +441,37 @@ MyCompany product.&lt;/p&gt;</code></pre>
                 <p class="text-gray-700">All four symbols are present in essentially every web-safe font (Arial, Helvetica, Times New Roman, Georgia, Courier New), so they render without web fonts on every platform. Small caveat: some monospace fonts draw © smaller than surrounding text, and a few decorative Google Fonts omit ℗ entirely, falling back to a system font. If pixel-perfect consistency matters, set the symbol in a common system font and style the surrounding text separately.</p>
             </div>
         </section>
+
+        <!-- Beyond HTML -->
+        <section class="bg-white/80 backdrop-blur-sm rounded-2xl shadow-xl p-8 border border-white/20 mt-8">
+            <h2 class="text-2xl font-bold mb-6 bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">Beyond HTML: © in JavaScript, JSON, Markdown and Email</h2>
+            <div class="space-y-6">
+                <div class="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-xl p-6 border border-indigo-100">
+                    <h3 class="text-lg font-semibold mb-3 text-gray-900">JavaScript</h3>
+                    <pre class="bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm"><code>const notice = "Copyright \u00A9 2026 ACME Inc.";
+// \u00A9 is the Unicode escape — safest inside JS strings
+const hexForm = "\u{00A9}";  // ES6 bracket form, same character</code></pre>
+                    <p class="text-sm text-gray-600 mt-3">Avoid pasting the raw © character into code files edited on different machines — the escape sequence survives any encoding round-trip untouched.</p>
+                </div>
+                <div class="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-xl p-6 border border-indigo-100">
+                    <h3 class="text-lg font-semibold mb-3 text-gray-900">JSON</h3>
+                    <pre class="bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm"><code>{
+  "notice": "Copyright \u00A9 2026 ACME Inc."
+}</code></pre>
+                    <p class="text-sm text-gray-600 mt-3">JSON strings support the same <code>\u00A9</code> escape. Most parsers also accept the raw UTF-8 character, but the escape is the only form guaranteed valid across every JSON implementation — important for config files consumed by third-party tools.</p>
+                </div>
+                <div class="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-xl p-6 border border-indigo-100">
+                    <h3 class="text-lg font-semibold mb-3 text-gray-900">Markdown</h3>
+                    <pre class="bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm"><code>Copyright © 2026 ACME Inc.
+Markdown has no symbol syntax — just paste the character directly.
+HTML entities like &amp;copy; also work in most Markdown renderers.</code></pre>
+                </div>
+                <div class="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-xl p-6 border border-indigo-100">
+                    <h3 class="text-lg font-semibold mb-3 text-gray-900">Email clients</h3>
+                    <p class="text-gray-700 text-sm">Modern email (UTF-8 MIME) handles the literal © fine in both subject and body — no entity needed, and entities like <code>&amp;copy;</code> may show as raw text in plain-text clients. One caveat: very old SMS gateways and some legacy mailing-list archives mangle it to "?"; if your message must survive those, write "Copyright" out in full instead.</p>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- Footer -->
