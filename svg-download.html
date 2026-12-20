@@ -373,6 +373,20 @@
             </div>
         </div>
 
+        <!-- License note -->
+        <div class="bg-blue-50 border border-blue-200 rounded-xl p-6 mb-12">
+            <h3 class="font-semibold text-blue-900 mb-2">Download Instructions &amp; License</h3>
+            <p class="text-blue-700 text-sm">
+                Each SVG is a clean vector render of a standard Unicode symbol (U+00A9 and related), scalable to any size without quality loss.
+                Use "Copy Path" to paste the raw path data straight into your own SVG, or "Download SVG" for a ready-to-use file.
+            </p>
+            <p class="text-blue-700 text-sm mt-3">
+                <strong>License:</strong> Unicode characters themselves are not subject to copyright, so these files are free to use in
+                logos, documents, presentations and websites — no attribution required. (See our
+                <a href="terms.html" class="underline">Terms</a> for details.)
+            </p>
+        </div>
+
         <!-- SVG Features -->
         <div class="bg-white rounded-xl shadow-lg p-8 mb-12">
             <h2 class="text-2xl font-bold mb-6 text-gray-900">Why Use SVG?</h2>
@@ -764,6 +778,9 @@
                     <li><a href="copyright-symbol-on-android.html" class="text-gray-400 hover:text-indigo-300 transition-colors">Copyright Symbol on Android</a></li>
                     <li><a href="copyright-symbol-on-chromebook.html" class="text-gray-400 hover:text-indigo-300 transition-colors">Copyright Symbol on Chromebook</a></li>
                     <li><a href="copyright-vs-registered-trademark.html" class="text-gray-400 hover:text-indigo-300 transition-colors">© vs ™ vs ® Explained</a></li>
+                    <li><a href="copyright-symbol-in-powerpoint.html" class="text-gray-400 hover:text-indigo-300 transition-colors">Copyright Symbol in PowerPoint</a></li>
+                    <li><a href="copyright-symbol-in-google-docs.html" class="text-gray-400 hover:text-indigo-300 transition-colors">Copyright Symbol in Google Docs</a></li>
+                    <li><a href="copyright-proof-and-evidence.html" class="text-gray-400 hover:text-indigo-300 transition-colors">Copyright Proof                     <li><a href="copyright-vs-registered-trademark.html" class="text-gray-400 hover:text-indigo-300 transition-colors">© vs ™ vs ® Explained</a></li>amp; Evidence</a></li>
                 </ul>
             </div>
         </div>
@@ -900,10 +917,31 @@
             });
         });
 
-        // Download all SVGs
-        document.getElementById('download-all-svg').addEventListener('click', () => {
-            // In a real implementation, this would create and download a ZIP file
-            alert('SVG pack download feature coming soon! For now, please download individual SVG files.');
+        // Download all SVGs - downloads every symbol SVG in sequence
+        document.getElementById('download-all-svg').addEventListener('click', function () {
+            const btn = this;
+            const originalText = btn.textContent;
+            const svgs = Array.from(document.querySelectorAll('.download-svg-btn'))
+                .map(b => ({ svg: b.getAttribute('data-svg'), filename: b.getAttribute('data-filename') }))
+                .filter(item => item.svg && item.filename);
+            if (!svgs.length) return;
+            btn.disabled = true;
+            btn.textContent = 'Downloading ' + svgs.length + ' files…';
+            svgs.forEach((item, i) => setTimeout(() => {
+                const blob = new Blob([item.svg], { type: 'image/svg+xml' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = item.filename;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                setTimeout(() => URL.revokeObjectURL(url), 2000);
+            }, i * 350));
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.textContent = originalText;
+            }, svgs.length * 350 + 1000);
         });
     </script>
 </body>
