@@ -154,6 +154,38 @@
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
+
+    <!-- Copyright Symbol Hex & Unicode -->
+    <url>
+        <loc>https://copyrightsymbol.app/copyright-symbol-hex-unicode.html</loc>
+        <lastmod>2025-01-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+
+    <!-- Copyright Symbol on Android -->
+    <url>
+        <loc>https://copyrightsymbol.app/copyright-symbol-on-android.html</loc>
+        <lastmod>2025-01-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+
+    <!-- Copyright Symbol on Chromebook -->
+    <url>
+        <loc>https://copyrightsymbol.app/copyright-symbol-on-chromebook.html</loc>
+        <lastmod>2025-01-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+
+    <!-- Copyright vs Registered Trademark -->
+    <url>
+        <loc>https://copyrightsymbol.app/copyright-vs-registered-trademark.html</loc>
+        <lastmod>2025-01-09</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
     
     <!-- Legal Pages -->
     <!-- About Us -->
