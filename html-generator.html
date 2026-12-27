@@ -67,6 +67,7 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4461477700183709"
          crossorigin="anonymous"></script>
     <script defer src="https://www.pvuv.ai/f.js" data-site="Uh7bEwL8" data-api="https://in.pvuv.ai"></script>
+    <link rel="stylesheet" href="tools.css">
 </head>
 <body class="bg-gray-50 text-gray-900">
     <!-- Navigation -->
@@ -209,10 +210,10 @@
                         <label for="year" class="block text-sm font-medium text-gray-700 mb-2">
                             Year
                         </label>
-                        <input type="number" id="year" name="year" min="1900" max="2099" value="2025" 
+                        <input type="text" id="year" name="year"
                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors"
                                placeholder="Enter year">
-                        <p class="text-xs text-gray-500 mt-1">Leave blank for current year</p>
+                        <p class="text-xs text-gray-500 mt-1">Leave blank for the current year or enter a range (2020–<span data-current-year></span>).</p>
                     </div>
                     
                     <div>
@@ -254,7 +255,9 @@
                         class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold py-4 px-6 rounded-lg transition-all transform hover:scale-105 shadow-lg">
                     Generate Copyright Notice
                 </button>
-            </form>
+                <button type="reset" class="w-full py-3 text-indigo-700 font-semibold">Reset</button>
+                    <p id="notice-error" role="alert" class="text-red-700"></p>
+                </form>
         </div>
 
         <!-- Results Tabs -->
@@ -291,7 +294,7 @@
                         <div class="text-center text-lg mb-4">HTML Code</div>
                         <div class="relative">
                             <pre id="html-result" class="result-box bg-gray-900 text-gray-100 rounded-lg p-6 overflow-x-auto"></pre>
-                            <button id="copy-html" class="absolute top-4 right-4 bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded transition-colors">
+                            <button id="copy-html" class="mt-4 bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded transition-colors">
                                 Copy
                             </button>
                         </div>
@@ -302,7 +305,7 @@
                         <div class="text-center text-lg mb-4">Plain Text</div>
                         <div class="relative">
                             <pre id="plain-result" class="result-box bg-gray-50 rounded-lg p-6 border border-gray-200 whitespace-pre-wrap"></pre>
-                            <button id="copy-plain" class="absolute top-4 right-4 bg-gray-200 hover:bg-gray-300 text-gray-700 px-4 py-2 rounded transition-colors">
+                            <button id="copy-plain" class="mt-4 bg-gray-200 hover:bg-gray-300 text-gray-700 px-4 py-2 rounded transition-colors">
                                 Copy
                             </button>
                         </div>
@@ -317,22 +320,22 @@
             <div class="grid md:grid-cols-2 gap-4">
                 <button class="template-btn text-left p-4 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors" data-template="basic">
                     <div class="font-medium mb-1">Basic Copyright</div>
-                    <div class="text-sm text-gray-600">© 2025 Name</div>
+                    <div class="text-sm text-gray-600">© <span data-current-year></span> Name</div>
                 </button>
                 
                 <button class="template-btn text-left p-4 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors" data-template="all-rights">
                     <div class="font-medium mb-1">All Rights Reserved</div>
-                    <div class="text-sm text-gray-600">© 2025 Name. All rights reserved.</div>
+                    <div class="text-sm text-gray-600">© <span data-current-year></span> Name. All rights reserved.</div>
                 </button>
                 
                 <button class="template-btn text-left p-4 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors" data-template="website">
                     <div class="font-medium mb-1">Website Footer</div>
-                    <div class="text-sm text-gray-600">© 2025 Name. All rights reserved.</div>
+                    <div class="text-sm text-gray-600">© <span data-current-year></span> Name. All rights reserved.</div>
                 </button>
                 
                 <button class="template-btn text-left p-4 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors" data-template="creative-commons">
                     <div class="font-medium mb-1">Creative Commons</div>
-                    <div class="text-sm text-gray-600">© 2025 Name. Licensed under CC-BY.</div>
+                    <div class="text-sm text-gray-600">© <span data-current-year></span> Name. Licensed under CC-BY.</div>
                 </button>
             </div>
         </div>
@@ -832,7 +835,7 @@ $yearDisplay = ($startYear == $currentYear) ? $currentYear : "$startYear-$curren
                 <a href="privacy.html" class="text-gray-400 hover:text-indigo-300 transition-colors">Privacy Policy</a>
                 <a href="terms.html" class="text-gray-400 hover:text-indigo-300 transition-colors">Terms of Service</a>
             </div>
-            <p class="text-gray-400 text-sm">© 2025 CopyrightSymbol.app. All rights reserved.</p>
+            <p class="text-gray-400 text-sm">© <span data-current-year></span> CopyrightSymbol.app. All rights reserved.</p>
             <p class="text-gray-500 text-xs mt-2">Made with 💜 for creators worldwide</p>
         </div>
     </div>
@@ -872,115 +875,6 @@ $yearDisplay = ($startYear == $currentYear) ? $currentYear : "$startYear-$curren
             });
         });
 
-        // Generator form
-        const form = document.getElementById('generator-form');
-        const resultsSection = document.getElementById('results-section');
-        
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
-            generateCopyright();
-        });
-
-        function generateCopyright() {
-            const year = document.getElementById('year').value || new Date().getFullYear();
-            const name = document.getElementById('name').value || 'Your Name';
-            const statement = document.getElementById('statement').value;
-            const url = document.getElementById('url').value;
-            
-            let copyrightText = `© ${year} ${name}`;
-            let htmlText = `&copy; ${year} ${name}`;
-            
-            // Add statement
-            const statements = {
-                'all': '. All rights reserved.',
-                'some': '. Some rights reserved.',
-                'cc-by': '. Licensed under CC-BY.',
-                'cc-by-sa': '. Licensed under CC-BY-SA.',
-                'cc-by-nc': '. Licensed under CC-BY-NC.',
-                'cc0': '. Public Domain (CC0).'
-            };
-            
-            if (statement && statements[statement]) {
-                copyrightText += statements[statement];
-                htmlText += statements[statement];
-            }
-            
-            // Add URL if provided
-            if (url) {
-                htmlText = `<a href="${url}">${htmlText}</a>`;
-            }
-            
-            // Update results
-            document.getElementById('preview-result').innerHTML = htmlText;
-            document.getElementById('html-result').textContent = htmlText;
-            document.getElementById('plain-result').textContent = copyrightText;
-            
-            // Show results
-            resultsSection.classList.remove('hidden');
-            resultsSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-
-        // Copy functionality
-        const toast = document.getElementById('toast');
-
-        function showToast() {
-            toast.classList.remove('translate-y-full');
-            setTimeout(() => {
-                toast.classList.add('translate-y-full');
-            }, 2000);
-        }
-
-        document.getElementById('copy-preview').addEventListener('click', async () => {
-            const html = document.getElementById('preview-result').innerHTML;
-            try {
-                await navigator.clipboard.writeText(html);
-                showToast();
-            } catch (err) {
-                // Fallback
-                const textArea = document.createElement('textarea');
-                textArea.value = html;
-                document.body.appendChild(textArea);
-                textArea.select();
-                document.execCommand('copy');
-                document.body.removeChild(textArea);
-                showToast();
-            }
-        });
-
-        document.getElementById('copy-html').addEventListener('click', async () => {
-            const html = document.getElementById('html-result').textContent;
-            try {
-                await navigator.clipboard.writeText(html);
-                showToast();
-            } catch (err) {
-                // Fallback
-                const textArea = document.createElement('textarea');
-                textArea.value = html;
-                document.body.appendChild(textArea);
-                textArea.select();
-                document.execCommand('copy');
-                document.body.removeChild(textArea);
-                showToast();
-            }
-        });
-
-        document.getElementById('copy-plain').addEventListener('click', async () => {
-            const text = document.getElementById('plain-result').textContent;
-            try {
-                await navigator.clipboard.writeText(text);
-                showToast();
-            } catch (err) {
-                // Fallback
-                const textArea = document.createElement('textarea');
-                textArea.value = text;
-                document.body.appendChild(textArea);
-                textArea.select();
-                document.execCommand('copy');
-                document.body.removeChild(textArea);
-                showToast();
-            }
-        });
-
         // Quick templates
         const templates = {
             'basic': {
@@ -1014,22 +908,13 @@ $yearDisplay = ($startYear == $currentYear) ? $currentYear : "$startYear-$curren
                 const template = templates[btn.getAttribute('data-template')];
                 
                 // Fill form
-                document.getElementById('year').value = template.year;
+                document.getElementById('year').value = template.year || yearNow;
                 document.getElementById('name').value = template.name;
                 document.getElementById('statement').value = template.statement;
                 document.getElementById('url').value = template.url;
                 
                 // Generate
                 generateCopyright();
-            });
-        });
-
-        // Auto-generate on input change
-        ['year', 'name', 'statement', 'url'].forEach(id => {
-            document.getElementById(id).addEventListener('input', () => {
-                if (document.getElementById('name').value) {
-                    generateCopyright();
-                }
             });
         });
 
@@ -1042,5 +927,17 @@ $yearDisplay = ($startYear == $currentYear) ? $currentYear : "$startYear-$curren
             icon.classList.toggle('rotate-180');
         }
     </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-K42KBDQPJY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-K42KBDQPJY');
+</script>
+<span id="copy-status" class="sr-only" role="status"></span>
+<script src="tools.js"></script>
+<script src="generator.js"></script>
 </body>
 </html>

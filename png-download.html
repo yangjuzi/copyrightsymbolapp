@@ -78,6 +78,7 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4461477700183709"
          crossorigin="anonymous"></script>
     <script defer src="https://www.pvuv.ai/f.js" data-site="Uh7bEwL8" data-api="https://in.pvuv.ai"></script>
+    <link rel="stylesheet" href="tools.css">
 </head>
 <body class="bg-gray-50 text-gray-900">
     <!-- Navigation -->
@@ -192,6 +193,7 @@
             </p>
         </div>
 
+        <section id="art" aria-label="Custom symbol download"></section>
         <!-- Symbol Selection -->
         <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
             <h2 class="text-2xl font-bold mb-6 text-gray-900">Choose Symbol</h2>
@@ -889,7 +891,7 @@
                 <a href="privacy.html" class="text-gray-400 hover:text-indigo-300 transition-colors">Privacy Policy</a>
                 <a href="terms.html" class="text-gray-400 hover:text-indigo-300 transition-colors">Terms of Service</a>
             </div>
-            <p class="text-gray-400 text-sm">© 2025 CopyrightSymbol.app. All rights reserved.</p>
+            <p class="text-gray-400 text-sm">© <span data-current-year></span> CopyrightSymbol.app. All rights reserved.</p>
             <p class="text-gray-500 text-xs mt-2">Made with 💜 for creators worldwide</p>
         </div>
     </div>
@@ -960,6 +962,7 @@
                 link.download = filename;
                 document.body.appendChild(link);
                 link.click();
+                track('download_png', {variant:'preset'});
                 document.body.removeChild(link);
                 setTimeout(() => URL.revokeObjectURL(link.href), 2000);
             }, 'image/png');
@@ -973,25 +976,7 @@
                 if (!symbol || !size || !filename) return;
                 triggerPngDownload(generateSymbolPng(symbol, size), filename);
 
-                // Add animation
-                btn.classList.add('download-animation');
-                const originalText = btn.textContent;
-                btn.textContent = '✓ Downloaded';
-                btn.classList.add('bg-green-600');
-                btn.classList.remove('bg-indigo-600', 'bg-green-600', 'bg-blue-600', 'bg-purple-600', 'bg-orange-600');
-                
-                setTimeout(() => {
-                    btn.classList.remove('download-animation');
-                    btn.textContent = originalText;
-                    btn.classList.remove('bg-green-600');
-                    
-                    // Restore original color
-                    if (btn.closest('[data-symbol="copyright"]')) btn.classList.add('bg-indigo-600');
-                    else if (btn.closest('[data-symbol="registered"]')) btn.classList.add('bg-green-600');
-                    else if (btn.closest('[data-symbol="trademark"]')) btn.classList.add('bg-blue-600');
-                    else if (btn.closest('[data-symbol="sound"]')) btn.classList.add('bg-purple-600');
-                    else if (btn.closest('[data-symbol="service"]')) btn.classList.add('bg-orange-600');
-                }, 2000);
+                feedback(btn, 'Requested');
             });
         });
 
@@ -1034,5 +1019,17 @@
             }, delay + 1000);
         });
     </script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-K42KBDQPJY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-K42KBDQPJY');
+</script>
+<span id="copy-status" class="sr-only" role="status"></span>
+<script src="tools.js"></script>
+<script src="art.js"></script>
 </body>
 </html>

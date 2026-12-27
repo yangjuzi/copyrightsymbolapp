@@ -1,0 +1,35 @@
+[data-feedback] {position:relative}
+[data-feedback]::after {content:attr(data-feedback);position:absolute;inset:0;display:grid;place-items:center;background:#047857;color:white;border-radius:inherit;font:bold 14px system-ui}
+#manual-copy {display:block;grid-column:1/-1;color:#111;background:white;padding:12px}
+#quick-copy {display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:760px;margin:0 auto 20px}
+#quick-copy button {padding:16px 4px;font-size:clamp(18px,3vw,24px)}
+.quick-lines {max-width:760px;margin:0 auto 32px;display:grid;gap:8px}
+.quick-lines button {display:flex;align-items:center;justify-content:space-between;gap:12px;background:white;color:#4338ca;border:1px solid #ddd6fe;border-radius:12px;padding:12px 16px;font-weight:600;text-align:left}
+.quick-lines code {font:500 16px system-ui;color:#1f2937}
+.quick-lines button:hover {border-color:#6366f1}
+#results-section {overflow-wrap:anywhere}
+#results-section pre {white-space:pre-wrap}
+#art {max-width:960px;margin:0 auto 32px;padding:24px;display:grid;grid-template-columns:1fr 2fr;gap:24px;border-radius:18px;background:white;color:#1f2937;box-shadow:0 4px 20px #312e8112}
+#art-preview {display:grid;place-items:center;border-radius:12px;background:repeating-conic-gradient(#ddd 0 25%,white 0 50%) 0/24px 24px}
+#art-preview canvas {width:100%;max-width:200px}
+#art-controls {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:left}
+#art select,#art input,#art button {width:100%;height:46px;border:1px solid #cbd5e1;border-radius:8px;padding:6px}
+#art button {background:#4338ca;color:white;font-weight:600;font-size:15px}
+#art button:hover {background:#3730a3}
+@media(max-width:640px){
+ #quick-copy {grid-template-columns:repeat(2,1fr)}
+ #art {grid-template-columns:1fr;padding:12px;gap:12px}
+ #art-preview canvas {max-width:128px}
+ #art button {font-size:13px}
+}
+.grid > * {min-width:0}
+@media(max-width:640px){
+ #results-section .tab-btn {flex:1;padding:12px 4px}
+ #art-controls button {padding:4px}
+}
+nav .group > .absolute {left:auto;right:0;margin-top:0}
+@media(max-width:480px){
+ code,td,th {overflow-wrap:anywhere}
+ table.w-full {table-layout:fixed}
+ table.w-full td,table.w-full th {padding:6px 3px}
+}
